@@ -15,11 +15,11 @@ jobs:
           KEY: ${{ secrets.ROBLOX_API_KEY }}
         run: |
           : > resultado.txt
-          for V in 70 74 75 76 77 78 80 85 90 100; do
+          for V in 1 40 75 100 150 200 300 99999; do
             C=$(curl -s -o /tmp/r.json -w '%{http_code}' -H "x-api-key: $KEY" \
               "https://apis.roblox.com/asset-delivery-api/v1/assetId/77219482216362/version/$V")
             L=$(jq -r 'if .location then "sim" else "nao" end' /tmp/r.json 2>/dev/null || echo nao)
-            echo "v$V http=$C existe=$L" >> resultado.txt
+            H=$(jq -r ".location // empty" /tmp/r.json | cut -d"?" -f1 | sha256sum | cut -c1-8); E=$(jq -r ".errors[0].code // empty" /tmp/r.json); echo "v$V http=$C existe=$L arq=$H erro=$E" >> resultado.txt
             sleep 1
           done
           git config user.name covil-bot
