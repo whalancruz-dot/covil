@@ -10,21 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Testar sem mostrar a chave nem baixar o jogo
+      - name: Ver quais versoes existem (sem baixar o jogo)
         env:
           KEY: ${{ secrets.ROBLOX_API_KEY }}
         run: |
-          if [ -z "$KEY" ]; then
-            R="SEM_CHAVE"
-          else
+          : > resultado.txt
+          for V in 70 74 75 76 77 78 80 85 90 100; do
             C=$(curl -s -o /tmp/r.json -w '%{http_code}' -H "x-api-key: $KEY" \
-              https://apis.roblox.com/asset-delivery-api/v1/assetId/77219482216362/version/75)
+              "https://apis.roblox.com/asset-delivery-api/v1/assetId/77219482216362/version/$V")
             L=$(jq -r 'if .location then "sim" else "nao" end' /tmp/r.json 2>/dev/null || echo nao)
-            R="CHAVE_OK_PRESENTE http=$C versao75=$L"
-          fi
-          echo "$R" > resultado.txt
+            echo "v$V http=$C existe=$L" >> resultado.txt
+            sleep 1
+          done
           git config user.name covil-bot
           git config user.email covil-bot@users.noreply.github.com
           git add resultado.txt
-          git commit -m "resultado do teste" || exit 0
+          git commit -m "resultado versoes" || exit 0
           git push
