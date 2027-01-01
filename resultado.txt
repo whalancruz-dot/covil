@@ -1,1 +1,1 @@
-PUBLICAR Published http=403 {"errors":[{"code":0,"message":"Scope not authorized."}]}
+PUBLICAR Published http=200 {"versionNumber":124}
