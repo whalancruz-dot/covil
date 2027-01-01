@@ -1,0 +1,30 @@
+name: Testar chave
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/testar.yml']
+permissions:
+  contents: write
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testar sem mostrar a chave nem baixar o jogo
+        env:
+          KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            R="SEM_CHAVE"
+          else
+            C=$(curl -s -o /tmp/r.json -w '%{http_code}' -H "x-api-key: $KEY" \
+              https://apis.roblox.com/asset-delivery-api/v1/assetId/77219482216362/version/75)
+            L=$(jq -r 'if .location then "sim" else "nao" end' /tmp/r.json 2>/dev/null || echo nao)
+            R="CHAVE_OK_PRESENTE http=$C versao75=$L"
+          fi
+          echo "$R" > resultado.txt
+          git config user.name covil-bot
+          git config user.email covil-bot@users.noreply.github.com
+          git add resultado.txt
+          git commit -m "resultado do teste" || exit 0
+          git push
