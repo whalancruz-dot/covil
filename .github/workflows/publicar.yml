@@ -14,10 +14,18 @@ jobs:
           KEY: ${{ secrets.ROBLOX_API_KEY }}
           CODIGO: ${{ secrets.CODIGO_JOGO }}
         run: |
-          read TIPO MD5 < pedido_publicar.txt
+          read TIPO MD5 _ < pedido_publicar.txt
           cat jogo/novo.enc* | openssl enc -d -aes-256-cbc -pbkdf2 -pass env:CODIGO -out /tmp/novo.rbxl
           test "$(md5sum /tmp/novo.rbxl | cut -d' ' -f1)" = "$MD5"
           test "$TIPO" = Published -o "$TIPO" = Saved
+          read _ _ BASE < pedido_publicar.txt
+          N=$((BASE+1))
+          curl -s -o /tmp/n.json -H "x-api-key: $KEY" "https://apis.roblox.com/asset-delivery-api/v1/assetId/77219482216362/version/$N"
+          if jq -e .location /tmp/n.json >/dev/null 2>&1; then
+            echo "PAROU: ja existe a versao $N" > resultado.txt
+            git config user.name covil-bot; git config user.email covil-bot@users.noreply.github.com
+            git add resultado.txt; git commit -m "resultado da publicacao"; git push; exit 0
+          fi
           C=$(curl -s -o /tmp/r.json -w '%{http_code}' -X POST -H "x-api-key: $KEY" -H 'Content-Type: application/octet-stream' \
             --data-binary @/tmp/novo.rbxl \
             "https://apis.roblox.com/universes/v1/10794065119/places/77219482216362/versions?versionType=$TIPO")
