@@ -1,1 +1,10 @@
-BAIXOU v75 bytes=16354153
+v70 http=200 existe=sim
+v74 http=200 existe=sim
+v75 http=200 existe=sim
+v76 http=200 existe=sim
+v77 http=200 existe=sim
+v78 http=200 existe=sim
+v80 http=200 existe=sim
+v85 http=200 existe=sim
+v90 http=200 existe=sim
+v100 http=200 existe=sim
