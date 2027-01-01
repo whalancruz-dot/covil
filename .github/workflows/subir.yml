@@ -1,0 +1,20 @@
+name: Subir modelos
+on:
+  push:
+    paths: ['pedido_subir.txt']
+permissions:
+  contents: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          KEY: ${{ secrets.ROBLOX_API_KEY }}
+          CODIGO: ${{ secrets.CODIGO_JOGO }}
+        run: |
+          python3 sobe.py
+          openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:CODIGO -in /tmp/subiu.json -out subiu.enc
+          git config user.name covil-bot
+          git config user.email covil-bot@users.noreply.github.com
+          git add subiu.enc && git commit -m "resultado da subida" && git push
