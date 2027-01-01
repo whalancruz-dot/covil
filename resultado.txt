@@ -1,10 +1,8 @@
-v70 http=200 existe=sim
-v74 http=200 existe=sim
-v75 http=200 existe=sim
-v76 http=200 existe=sim
-v77 http=200 existe=sim
-v78 http=200 existe=sim
-v80 http=200 existe=sim
-v85 http=200 existe=sim
-v90 http=200 existe=sim
-v100 http=200 existe=sim
+v1 http=200 existe=sim arq=6ef0649a erro=
+v40 http=200 existe=sim arq=c1a1e02f erro=
+v75 http=200 existe=sim arq=4c055f63 erro=
+v100 http=200 existe=sim arq=e7292da2 erro=
+v150 http=200 existe=nao arq=e3b0c442 erro=404
+v200 http=200 existe=nao arq=e3b0c442 erro=404
+v300 http=200 existe=nao arq=e3b0c442 erro=404
+v99999 http=200 existe=nao arq=e3b0c442 erro=404
