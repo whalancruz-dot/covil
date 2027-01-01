@@ -1,0 +1,1 @@
+CHAVE_OK_PRESENTE http=200 versao75=sim
