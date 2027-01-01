@@ -1,0 +1,26 @@
+name: Puxar modelos (trancado)
+on:
+  push:
+    paths: ['lista.txt']
+permissions:
+  contents: write
+jobs:
+  puxar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          KEY: ${{ secrets.ROBLOX_API_KEY }}
+          CODIGO: ${{ secrets.CODIGO_JOGO }}
+        run: |
+          pip install -q pillow
+          python3 puxa.py
+          tar -C /tmp/a -cJf /tmp/a.txz .
+          openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:CODIGO -in /tmp/a.txz -out /tmp/a.enc
+          ls -l /tmp/a.enc | awk '{print $5}' >> resultado.txt
+          cp resultado.txt /tmp/r.txt
+          git config user.name covil-bot
+          git config user.email covil-bot@users.noreply.github.com
+          git checkout -q --orphan dados && git rm -rqf . 
+          split -b 90m /tmp/a.enc modelos.enc. && cp /tmp/r.txt resultado.txt
+          git add modelos.enc.* resultado.txt && git commit -qm "modelos" && git push -qf origin dados
