@@ -1,0 +1,22 @@
+name: Olhos novos
+on:
+  push:
+    paths: ['pedido_olhos.txt']
+permissions:
+  contents: write
+jobs:
+  olhos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          KEY: ${{ secrets.ROBLOX_API_KEY }}
+          CODIGO: ${{ secrets.CODIGO_JOGO }}
+        run: |
+          pip install -q pillow
+          python3 olhos.py > /tmp/log.txt 2>&1 || true
+          tar -C /tmp -czf /tmp/o.tgz $(cd /tmp; ls olhos.json log.txt folha.jpg)
+          openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:CODIGO -in /tmp/o.tgz -out olhos/res.enc
+          git config user.name covil-bot
+          git config user.email covil-bot@users.noreply.github.com
+          git add olhos/res.enc && git commit -m "resultado dos olhos" && git pull --rebase -q && git push
