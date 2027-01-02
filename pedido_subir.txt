@@ -1,1 +1,1 @@
-1798855640 brilho_ret128
+1798855943 cav_escaravelho brilho_cav_escaravelho ceifador brilho_ceifador hidra_galactica brilho_hidra_galactica cavaleiro_vazio brilho_cavaleiro_vazio
